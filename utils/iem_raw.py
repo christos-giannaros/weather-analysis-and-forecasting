@@ -4,8 +4,8 @@ Script Name: iem_raw.py
 Purpose: Retrieve raw METAR from the Iowa Environmental Mesonet (IEM) ASOS service.
 
 Author(s): Christos Giannaros, One Weather Lab, University of Ioannina <chris.giannaros@uoi.gr>
-Last updated: 2026-04-13
-Version: 3.1.0
+Last updated: 2026-12-30
+Version: 3.1.1
 License: MIT
 
 Notes:
@@ -39,7 +39,7 @@ import requests
 # -----------------------------------------------------------------------------
 # Configuration
 # -----------------------------------------------------------------------------
-_IEM_BASE_URL = "http://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?"
+_IEM_BASE_URL = "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?"
 _REQUEST_TIMEOUT_S = 120          # seconds; increase for large multi-station requests
 _STATION_BATCH_SIZE = 20          # max stations per request (avoids HTTP 414)
 _INTER_BATCH_PAUSE_S = 1.0        # delay between batches (avoids HTTP 429)

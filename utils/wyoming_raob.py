@@ -4,8 +4,8 @@ Script Name: wyoming_raob.py
 Purpose: Radiosonde data acquisition from the University of Wyoming database.
 
 Author(s): Christos Giannaros, One Weather Lab, University of Ioannina <chris.giannaros@uoi.gr>
-Last updated: 2026-12-23
-Version: 1.2.1
+Last updated: 2026-12-30
+Version: 1.2.2
 License: MIT
 
 Notes:
@@ -23,20 +23,20 @@ Notes:
   Data sources
   ------------
   Primary — University of Wyoming cgi-bin archive:
-    Endpoint: http://weather.uwyo.edu/cgi-bin/sounding
+    Endpoint: https://weather.uwyo.edu/cgi-bin/sounding
     Parameters: region=europe, TYPE=TEXT:LIST, YEAR, MONTH, FROM/TO (DDHH),
                 STNM (WMO station number)
     Wind column: SKNT (knots)
-    Example: http://weather.uwyo.edu/cgi-bin/sounding?region=europe&TYPE=TEXT:LIST&YEAR=2026&MONTH=04&FROM=1200&TO=1200&STNM=16716
+    Example: https://weather.uwyo.edu/cgi-bin/sounding?region=europe&TYPE=TEXT:LIST&YEAR=2026&MONTH=04&FROM=1200&TO=1200&STNM=16716
 
   Fallback — University of Wyoming WSGI/BUFR archive:
     Used automatically when the primary request fails (e.g. HTTP error)
     or returns "Can't get".
-    Endpoint: http://weather.uwyo.edu/wsgi/sounding
+    Endpoint: https://weather.uwyo.edu/wsgi/sounding
     Parameters: datetime (YYYY-MM-DD HH:MM:SS), id (WMO), src=BUFR,
                 type=TEXT:LIST
     Wind column: SPED (m/s) — converted to knots internally
-    Example: http://weather.uwyo.edu/wsgi/sounding?datetime=2026-04-14%2000:00:00&id=08536&src=BUFR&type=TEXT:LIST
+    Example: https://weather.uwyo.edu/wsgi/sounding?datetime=2026-04-14%2000:00:00&id=08536&src=BUFR&type=TEXT:LIST
 
   Column mapping (TEXT:LIST → DataFrame)
   ---------------------------------------
@@ -64,8 +64,8 @@ import requests
 # -----------------------------------------------------------------------------
 # Configuration
 # -----------------------------------------------------------------------------
-WYOMING_BASE_URL = "http://weather.uwyo.edu/cgi-bin/sounding"
-WYOMING_WSGI_URL = "http://weather.uwyo.edu/wsgi/sounding"
+WYOMING_BASE_URL = "https://weather.uwyo.edu/cgi-bin/sounding"
+WYOMING_WSGI_URL = "https://weather.uwyo.edu/wsgi/sounding"
 
 _MS_TO_KT = 1.94384  # m/s → knots conversion factor
 
