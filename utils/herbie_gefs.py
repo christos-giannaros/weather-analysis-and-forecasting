@@ -5,8 +5,8 @@ Purpose: Fetch GEFS ensemble member forecast fields via herbie-data; parallel
          over members; cached to data/.
 
 Author(s): Christos Giannaros, One Weather Lab, University of Ioannina <chris.giannaros@uoi.gr>
-Last updated: 2026-06-02
-Version: 1.6.9
+Last updated: 2026-12-31
+Version: 1.6.10
 License: MIT
 """
 
@@ -27,7 +27,12 @@ import pandas as pd
 import xarray as xr
 from herbie import Herbie
 
-from herbie_gfs import _resolve_cycle, _std_coords, _subset_to_domain
+# The notebooks put utils/ itself on the path, so the relative form
+# works only when utils is imported as a package
+if __package__:
+    from .herbie_gfs import _resolve_cycle, _std_coords, _subset_to_domain
+else:
+    from herbie_gfs import _resolve_cycle, _std_coords, _subset_to_domain
 
 _ECCODES_LOCK = threading.Lock()
 

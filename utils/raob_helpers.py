@@ -4,8 +4,8 @@ Script Name: raob_helpers.py
 Purpose: European radiosonde (RAOB) batch fetch and 500 hPa level extraction.
 
 Author(s): Christos Giannaros, One Weather Lab, University of Ioannina <chris.giannaros@uoi.gr>
-Last updated: 2026-12-23
-Version: 1.2.1
+Last updated: 2026-12-31
+Version: 1.2.2
 License: MIT
 
 Notes:
@@ -40,7 +40,12 @@ import numpy as np
 import pandas as pd
 
 # Local
-from wyoming_raob import fetch_latest_sounding, fetch_retrospective_sounding
+# The notebooks put utils/ itself on the path, so the relative form
+# works only when utils is imported as a package
+if __package__:
+    from .wyoming_raob import fetch_latest_sounding, fetch_retrospective_sounding
+else:
+    from wyoming_raob import fetch_latest_sounding, fetch_retrospective_sounding
 
 # -----------------------------------------------------------------------------
 # Configuration
