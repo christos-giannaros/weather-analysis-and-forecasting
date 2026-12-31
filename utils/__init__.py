@@ -40,7 +40,7 @@ from .contouring_helpers import (
 # Data fetching — GFS analysis and forecast
 # -----------------------------------------------------------------------------
 from .herbie_gfs import (
-    resolve_gfs_data_folder,
+    resolve_gfs_data,
     fetch_gfs_analysis,
     fetch_gfs_forecast,
     build_gfs_forecast_ds,
@@ -175,7 +175,7 @@ __all__ = [
     # plot_helpers — upper-air station plot
     "plot_europe_500hpa_stations",
     # herbie_gfs
-    "resolve_gfs_data_folder",
+    "resolve_gfs_data",
     "fetch_gfs_analysis",
     "fetch_gfs_forecast",
     "build_gfs_forecast_ds",
